@@ -1,0 +1,19 @@
+from django.contrib import admin
+from appCurso.models import Curso
+
+
+# Register your models here.
+class CursoAdmin(admin.ModelAdmin):
+    list_display = (
+        'nombre_curso',
+        'code_curso',
+        'asignatura',
+        'grupo_curso',
+        'tipo_periodo'
+    )
+    list_select_related = ('asignatura',)  # Optimiza consultas al mostrar asignatura
+    autocomplete_fields = ('asignatura',)  # Permite buscar asignaturas por nombre en el admin
+    search_fields = ('nombre_curso', 'code_curso')  # Necesario para autocomplete
+
+
+admin.site.register(Curso, CursoAdmin)
